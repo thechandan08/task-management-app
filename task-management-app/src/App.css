@@ -1,111 +1,387 @@
+/* =================================
+   MAIN APP
+================================= */
+
 .app {
-  max-width: 600px;
-  margin: 40px auto;
-  font-family: Arial, sans-serif;
-  padding: 20px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 45px 25px 20px;
+  min-height: 100vh;
 }
+
+/* =================================
+   HEADER
+================================= */
+
+.app-header {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand-info h1 {
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  color: #ffffff;
+}
+
+.app-subtitle {
+  color: #94a3b8;
+  font-size: 16px;
+  margin-top: 14px;
+}
+
+/* =================================
+   TASK SECTION
+================================= */
+
+.task-section {
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 14px;
+  padding: 30px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  font-size: 25px;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.task-count {
+  background: #1e293b;
+  color: #93c5fd;
+  border: 1px solid #334155;
+  padding: 8px 15px;
+  border-radius: 25px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* =================================
+   TASK FORM
+================================= */
 
 .task-form {
   display: flex;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: 12px;
+  margin-bottom: 25px;
   flex-wrap: wrap;
 }
 
 .task-form input {
   flex: 1;
-  padding: 8px;
-  min-width: 150px;
+  min-width: 180px;
+  padding: 13px 15px;
+  background: #090909;
+  border: 1px solid #383838;
+  border-radius: 9px;
+  color: #ffffff;
+  font-size: 15px;
+  outline: none;
 }
 
-.task-form select,
-.task-form button {
-  padding: 8px;
+.task-form input:focus {
+  border-color: #3b82f6;
 }
+
+/* Better contrast than before (#64748b was too dim) */
+.task-form input::placeholder {
+  color: #94a3b8;
+}
+
+/* Custom dropdown arrow instead of the default browser one */
+.task-form select {
+  padding: 12px 38px 12px 15px;
+  background-color: #090909;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5l5 5 5-5' fill='none' stroke='%2394a3b8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  color: #ffffff;
+  border: 1px solid #383838;
+  border-radius: 9px;
+  cursor: pointer;
+  outline: none;
+  font-size: 14px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.task-form select:focus {
+  border-color: #3b82f6;
+}
+
+.task-form button {
+  padding: 12px 22px;
+  background: #3b82f6;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.task-form button:hover {
+  background: #2563eb;
+}
+
+/* =================================
+   FILTER BUTTONS
+================================= */
 
 .filter-bar {
   display: flex;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: 10px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
 }
 
 .filter-bar button {
-  padding: 6px 12px;
-  border: 1px solid #ccc;
-  background: #333;
-  color: white;
+  padding: 9px 19px;
+  background: #202020;
+  color: #cbd5e1;
+  border: 1px solid #383838;
+  border-radius: 8px;
   cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.filter-bar button:hover {
+  background: #292929;
 }
 
 .filter-bar button.active {
-  background: #333;
-  color: white;
+  background: #3b82f6;
+  color: #ffffff;
+  border-color: #3b82f6;
 }
+
+/* Keyboard focus visibility */
+.filter-bar button:focus-visible,
+.task-form button:focus-visible,
+.delete-btn:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+/* =================================
+   TASK LIST
+================================= */
 
 .task-list {
   list-style: none;
   padding: 0;
+  margin: 0;
 }
 
 .task-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  margin-bottom: 8px;
+  gap: 12px;
+  padding: 17px;
+  background: #202020;
+  border: 1px solid #333333;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  transition: border-color 0.2s ease;
+}
+
+.task-item:hover {
+  border-color: #475569;
+}
+
+/* =================================
+   TASK CONTENT
+================================= */
+
+.task-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.task-text {
+  color: #f1f5f9;
+  font-size: 16px;
+  overflow-wrap: anywhere;
 }
 
 .task-item.completed .task-text {
   text-decoration: line-through;
-  color: gray;
+  color: #64748b;
 }
 
-.task-content {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  cursor: pointer;
-}
+/* =================================
+   PRIORITY BADGES
+================================= */
 
 .priority-badge {
-  padding: 2px 8px;
-  border-radius: 4px;
+  padding: 5px 12px;
+  border-radius: 6px;
   font-size: 12px;
-  color: white;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
 }
 
 .priority-badge.high {
-  background: #e74c3c;
+  background: #dc4545;
 }
 
 .priority-badge.medium {
-  background: #f39c12;
+  background: #d99016;
 }
 
 .priority-badge.low {
-  background: #27ae60;
+  background: #159b62;
 }
+
+/* =================================
+   CATEGORY TAG
+================================= */
 
 .category-tag {
   font-size: 12px;
-  color: #666;
-  border: 1px solid #ccc;
-  padding: 2px 6px;
-  border-radius: 4px;
+  color: #93c5fd;
+  border: 1px solid #3b4b61;
+  padding: 5px 9px;
+  border-radius: 6px;
+  white-space: nowrap;
 }
 
+/* =================================
+   DELETE BUTTON
+================================= */
+
 .delete-btn {
-  background: #e74c3c;
-  color: white;
+  background: #dc4545;
+  color: #ffffff;
   border: none;
-  padding: 6px 10px;
-  border-radius: 4px;
+  padding: 9px 15px;
+  border-radius: 7px;
   cursor: pointer;
+  font-size: 13px;
+  transition: background 0.2s ease;
 }
+
+.delete-btn:hover {
+  background: #b91c1c;
+}
+
+/* =================================
+   EMPTY MESSAGE
+================================= */
 
 .empty-msg {
   text-align: center;
-  color: #888;
+  color: #94a3b8;
+  padding: 25px 10px;
+  font-size: 15px;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.app-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 40px;
+  padding: 25px 15px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 13px;
+  border-top: 1px solid #252525;
+}
+
+.footer-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 600px) {
+  .app {
+    padding: 25px 15px;
+  }
+
+  .brand-info h1 {
+    font-size: 36px;
+  }
+
+  .app-subtitle {
+    font-size: 14px;
+  }
+
+  .task-section {
+    padding: 18px;
+  }
+
+  .section-heading h2 {
+    font-size: 21px;
+  }
+
+  .task-form {
+    flex-direction: column;
+  }
+
+  .task-form input,
+  .task-form select,
+  .task-form button {
+    width: 100%;
+  }
+
+  .filter-bar {
+    gap: 7px;
+  }
+
+  .filter-bar button {
+    padding: 8px 13px;
+  }
+
+  .task-item {
+    flex-wrap: wrap;
+  }
+
+  .delete-btn {
+    margin-left: auto;
+  }
+
+  .footer-logo {
+    width: 42px;
+    height: 42px;
+  }
 }
